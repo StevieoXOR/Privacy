@@ -1,3 +1,27 @@
+# Redacting via *LibreOffice Draw*  
+For redacting data from a PDF by using LibreOffice Draw's redaction utility, see [this](https://github.com/StevieoXOR/LibreOffice/tree/main/LO_Template_Backup/template/Redaction).  
+
+Summary: Contains regex patterns that can be used in `LO Draw` for redacting:
+* User-provided:
+  * Name
+  * ID#
+  * Every CityName&StateAbbreviation&Zip (except the user provides a city's name they want to NOT be redacted)
+  * Every CityName&StateAbbreviation (except the user provides a city's name they want to NOT be redacted)
+    * This one can have a significant # of False Positive matches (due to not requiring a Zipcode in the match), as noted when perusing the link's files.
+* Non-user-provided (i.e., works in general/non-specific case, at the cost of having more False Positives (unnecessary/unwanted redactions)):
+  * Social Security Number (SSN)
+  * Mailing Address (just the "PO Box" part)
+  * Every MonthName & Day# & Year#
+  * Every MonthName & Day#
+  * Every MonthName
+  * Optional-match variants of the {`CityName & StateAbbrev & Zip`, `MonthName & Day# & Year#`}
+    * These variants have EXTREMELY high False Positive rates and should be avoided in nearly all cases.
+    * `If the variants should never be used, then why did you include them?`
+      * Because they allow a user to see ***why*** one shouldn't try to make a *catch-all* regex.
+<br>
+<br>
+
+
 ## `RedactInsideFile_Filepath+Author.py`
 
 ### Notes
