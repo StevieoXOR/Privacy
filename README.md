@@ -133,4 +133,9 @@ The files contain regex patterns that can be loaded into `LO Draw`'s `Auto-Redac
 <br>
 <br>
 
+## Identifying encoded (not encrypted!) text
+For seeing whether a file contains an encoded version of a user's desired phrases, see [this](https://github.com/StevieoXOR/Cryptography/tree/main/PromptInjection).
+
+Example:  
+You tell the program to search for `hello` and it finds `h3ll0` in the file.
 
